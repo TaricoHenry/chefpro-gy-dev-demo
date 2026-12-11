@@ -1,0 +1,28 @@
+---
+import { Store, Timer, LifeBuoy, Users } from 'lucide-react';
+import CountUp from '../islands/CountUp';
+---
+<section id="trust" class="relative border-b border-ink/10 bg-sand-50">
+  <div class="container-x grid grid-cols-2 gap-px overflow-hidden lg:grid-cols-4">
+    <div class="flex flex-col gap-3 py-8 pr-4 md:py-10" data-reveal>
+      <Store className="size-5 text-forest-600" />
+      <p class="text-[1.65rem] font-semibold leading-none tracking-tight md:text-3xl">Largest</p>
+      <p class="text-sm leading-snug text-muted-foreground">prefab showroom in Guyana, at Diamond, EBD</p>
+    </div>
+    <div class="flex flex-col gap-3 border-l border-ink/10 py-8 pl-5 md:py-10 lg:pl-8" data-reveal style="--d:80ms">
+      <Timer className="size-5 text-forest-600" />
+      <p class="text-[1.65rem] font-semibold leading-none tracking-tight md:text-3xl">3–4 months</p>
+      <p class="text-sm leading-snug text-muted-foreground">to install the 3-bedroom house</p>
+    </div>
+    <div class="flex flex-col gap-3 border-t border-ink/10 py-8 pr-4 md:py-10 lg:border-l lg:border-t-0 lg:pl-8" data-reveal style="--d:160ms">
+      <LifeBuoy className="size-5 text-forest-600" />
+      <p class="text-[1.65rem] font-semibold leading-none tracking-tight md:text-3xl">Lifetime</p>
+      <p class="text-sm leading-snug text-muted-foreground">after-sales support and replacement parts</p>
+    </div>
+    <div class="flex flex-col gap-3 border-l border-t border-ink/10 py-8 pl-5 md:py-10 lg:border-t-0 lg:pl-8" data-reveal style="--d:240ms">
+      <Users className="size-5 text-forest-600" />
+      <p class="text-[1.65rem] font-semibold leading-none tracking-tight md:text-3xl"><CountUp client:visible value={23} suffix="K" /></p>
+      <p class="text-sm leading-snug text-muted-foreground">strong community on Facebook</p>
+    </div>
+  </div>
+</section>

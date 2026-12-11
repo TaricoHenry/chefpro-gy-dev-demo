@@ -1,0 +1,44 @@
+---
+import { Sprout, Stethoscope, BadgeCheck } from 'lucide-react';
+import CountUp from '../islands/CountUp';
+import { waLink } from '@/lib/utils';
+import { buttonVariants } from '../ui/button';
+import { WhatsAppIcon } from '../WhatsAppIcon';
+const groups = [
+  { title: 'Farmers', icon: Sprout, body: 'The people who feed Guyana.' },
+  { title: 'Healthcare workers', icon: Stethoscope, body: 'Nurses, doctors and carers.' },
+  { title: 'Service professionals', icon: BadgeCheck, body: 'Those who serve the public.' },
+];
+---
+<section id="rebate" class="relative overflow-hidden bg-sand-200/60 py-20 md:py-28">
+  <div class="container-x">
+    <div class="grain relative overflow-hidden rounded-[2rem] bg-forest-800 px-6 py-12 text-sand-50 md:rounded-[2.5rem] md:px-14 md:py-16">
+      <div class="pointer-events-none absolute -bottom-32 -right-24 size-[30rem] rounded-full bg-gold-400/25 blur-[100px]"></div>
+      <div class="absolute inset-x-0 top-0 flex h-1.5" aria-hidden="true"><span class="flex-1 bg-gy-green"></span><span class="flex-1 bg-gy-gold"></span><span class="flex-1 bg-gy-red"></span></div>
+      <div class="relative grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div>
+          <p class="eyebrow text-gold-300" data-reveal>Rebate</p>
+          <p class="mt-5 text-[clamp(3.4rem,11vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.05em] text-gold-300" data-reveal style="--d:80ms">
+            <CountUp client:visible value={100000} prefix="$" />
+          </p>
+          <h2 class="mt-4 max-w-md text-balance text-2xl font-semibold tracking-tight md:text-3xl" data-reveal style="--d:160ms">rebate per home for the people who keep Guyana running.</h2>
+          <p class="mt-4 max-w-md text-sm text-sand-100/70" data-reveal style="--d:200ms">GYD $100,000 per home, announced at the March 2026 showroom launch. Confirm current terms and eligibility with the team.</p>
+          <a href={waLink('Hi ChefPro Guyana! I may qualify for the $100,000 rebate. What do I need to apply?')} target="_blank" rel="noopener" class={buttonVariants({ variant: 'gold', size: 'lg', class: 'mt-8' })} data-reveal style="--d:260ms">
+            <WhatsAppIcon /> Check if I qualify
+          </a>
+        </div>
+        <ul class="grid gap-3">
+          {groups.map((g, i) => (
+            <li class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[.06] p-4 backdrop-blur md:p-5" data-reveal style={`--d:${120 + i * 90}ms`}>
+              <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-gold-400 text-forest-950"><g.icon className="size-5" /></span>
+              <div>
+                <p class="text-lg font-semibold tracking-tight">{g.title}</p>
+                <p class="text-sm text-sand-100/65">{g.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

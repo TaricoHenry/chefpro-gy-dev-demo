@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import { MapPin, Navigation, Phone, Clock, ArrowUpRight, Play } from 'lucide-react';
+import { site } from '@/data/site';
+import { buttonVariants } from '../ui/button';
+import { WhatsAppIcon } from '../WhatsAppIcon';
+import { waLink } from '@/lib/utils';
+import twoStorey from '../../assets/photos/two-storey-showroom-front.jpg';
+const q = encodeURIComponent(site.showroom.mapsQuery);
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+const embed = `https://www.google.com/maps?q=${q}&z=15&output=embed`;
+---
+<section id="showroom" class="bg-forest-950 py-20 text-sand-50 md:py-28">
+  <div class="container-x">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-5">
+        <p class="eyebrow text-gold-300" data-reveal>Showroom</p>
+        <h2 class="mt-4 text-balance text-[clamp(2.3rem,5.5vw,4.4rem)] font-semibold leading-[0.98] tracking-[-0.04em]" data-reveal style="--d:80ms">
+          Walk through it <span class="serif-accent text-gold-300">before you buy it.</span>
+        </h2>
+        <p class="mt-5 max-w-md text-pretty text-sand-100/75" data-reveal style="--d:160ms">{site.showroom.billing}. Open the doors, feel the panels and talk through your plans with the team.</p>
+
+        <dl class="mt-8 space-y-4" data-reveal style="--d:220ms">
+          <div class="flex gap-4"><MapPin className="mt-0.5 size-5 shrink-0 text-gold-300" /><div><dt class="text-sm text-sand-200/60">Address</dt><dd class="font-medium">{site.showroom.address}</dd></div></div>
+          <div class="flex gap-4"><Phone className="mt-0.5 size-5 shrink-0 text-gold-300" /><div><dt class="text-sm text-sand-200/60">Call or WhatsApp</dt><dd class="font-medium"><a href={site.phoneHref} class="underline-offset-4 hover:underline">{site.phoneDisplay}</a> <span class="text-sand-200/60">({site.phoneMnemonic})</span></dd></div></div>
+          <div class="flex gap-4"><Clock className="mt-0.5 size-5 shrink-0 text-gold-300" /><div><dt class="text-sm text-sand-200/60">Opening hours</dt><dd class="font-medium">To be confirmed <span class="ml-1 rounded-full border border-gold-300/40 px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider text-gold-300">Placeholder</span></dd></div></div>
+        </dl>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row" data-reveal style="--d:280ms">
+          <a href={directions} target="_blank" rel="noopener" class={buttonVariants({ variant: 'gold', size: 'lg' })}><Navigation /> Get directions</a>
+          <a href={waLink('Hi ChefPro Guyana! I’d like to visit the Diamond showroom. When is a good time?')} target="_blank" rel="noopener" class={buttonVariants({ variant: 'glass', size: 'lg' })}><WhatsAppIcon /> Book a visit</a>
+        </div>
+        <p class="mt-6 text-sm text-sand-200/60" data-reveal>Up in Linden? ChefPro Guyana also lists a Linden showroom: <a href={site.linden.phoneHref} class="text-sand-100 underline-offset-4 hover:underline">{site.linden.phoneDisplay}</a>.</p>
+      </div>
+
+      <div class="grid gap-4 lg:col-span-7" data-reveal style="--d:120ms">
+        <div class="relative aspect-[4/3] overflow-hidden rounded-3xl bg-forest-900 ring-1 ring-white/10 sm:aspect-[16/10]">
+          <iframe src={embed} title="Map of the ChefPro Guyana Diamond showroom" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="absolute inset-0 size-full border-0 grayscale-[.35] contrast-[1.05]"></iframe>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-[1fr_1.2fr]">
+          <div class="relative min-h-[12rem] overflow-hidden rounded-3xl">
+            <Image src={twoStorey} alt="Two-storey unit inside the ChefPro showroom" widths={[480, 800]} sizes="(min-width:1024px) 25vw, 100vw" class="absolute inset-0 size-full object-cover" />
+          </div>
+          <div class="rounded-3xl border border-white/10 bg-white/[.04] p-6">
+            <p class="eyebrow text-gold-300">Launched {site.launch.date}</p>
+            <p class="mt-3 text-pretty leading-relaxed text-sand-100/85">Opened by director {site.launch.director}, with {site.launch.minister} in attendance.</p>
+            <ul class="mt-5 space-y-2 text-sm">
+              {site.press.map((p) => (
+                <li>
+                  <a href={p.href} target="_blank" rel="noopener" class="group flex items-center justify-between gap-3 rounded-xl border border-white/10 px-3.5 py-2.5 transition hover:border-white/30">
+                    <span class="flex items-center gap-2">{p.href.includes('youtube') ? <Play className="size-3.5 text-gold-300" /> : null}<span class="font-semibold">{p.outlet}</span><span class="hidden text-sand-200/60 sm:inline">· {p.title}</span></span>
+                    <ArrowUpRight className="size-4 text-sand-200/50 transition group-hover:text-gold-300" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

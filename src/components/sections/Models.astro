@@ -1,0 +1,48 @@
+---
+import ModelsGrid from '../islands/ModelsGrid';
+import { models } from '@/data/site';
+import { clientImage } from '@/lib/images';
+
+const alts: Record<string, string> = {
+  'exterior-wood-front': 'Single-storey ChefPro home with wood-look cladding and covered veranda',
+  'exterior-wood-angle': 'ChefPro home exterior with wood-look panels under a blue sky',
+  'interior-hallway': 'Bright hallway with SPC flooring inside a ChefPro home',
+  'interior-kitchen': 'Kitchen counter and sink beneath a window',
+  'interior-room': 'Empty bedroom with white insulated walls and SPC flooring',
+  'interior-wardrobe': 'Built-in wardrobe being finished in a ChefPro home',
+  'interior-hall-glass': 'Interior corridor with frosted glass door',
+  'two-storey-showroom-front': 'Two-storey stone-clad ChefPro unit in the showroom',
+  'two-storey-showroom-angle': 'Two-storey ChefPro unit seen from an angle',
+  'two-storey-showroom-wide': 'Wide view of a two-storey ChefPro unit',
+  'two-storey-balcony': 'Two-storey ChefPro unit with balcony',
+  'compound-pool-dusk': 'ChefPro two-storey units beside a pool at dusk',
+  'aframe-bedroom': 'Warm A-frame bedroom interior with wood floor',
+  'glass-unit-install': 'Glass-fronted ChefPro business unit being installed',
+  'blue-unit-lift': 'Blue ChefPro unit being finished with a scissor lift',
+  'blue-unit-aerial': 'Aerial view of a blue ChefPro unit on site',
+  'yard-aerial': 'Aerial view of ChefPro units on site',
+};
+
+const withImages = await Promise.all(
+  models.map(async (m) => ({
+    ...m,
+    images: await Promise.all(m.images.map((k) => clientImage(k, alts[k] ?? m.name))),
+  })),
+);
+---
+<section id="models" class="bg-sand-50 py-20 md:py-28">
+  <div class="container-x">
+    <div class="mb-10 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
+      <div>
+        <p class="eyebrow text-forest-600" data-reveal>Models</p>
+        <h2 class="mt-4 max-w-3xl text-balance text-[clamp(2.3rem,5.5vw,4.4rem)] font-semibold leading-[0.98] tracking-[-0.04em]" data-reveal style="--d:80ms">
+          Guyana, your dream home <span class="serif-accent text-forest-600">awaits.</span>
+        </h2>
+      </div>
+      <p class="max-w-sm text-pretty text-muted-foreground" data-reveal style="--d:160ms">
+        From the flagship 3-bed to two-storey living and ready-to-trade business units. Tap any model for specs and photos.
+      </p>
+    </div>
+    <ModelsGrid client:visible models={withImages} />
+  </div>
+</section>
