@@ -38,12 +38,10 @@ function scrollToId(id: string) {
   else el.scrollIntoView({ behavior: 'smooth' });
 }
 
-export default function CommandPalette() {
-  const [open, setOpen] = useState(false);
-  const [isMac, setIsMac] = useState(true);
+export default function CommandPalette({ initialOpen = false }: { initialOpen?: boolean }) {
+  const [open, setOpen] = useState(initialOpen);
 
   useEffect(() => {
-    setIsMac(/Mac|iPhone|iPad/.test(navigator.platform));
     const onKey = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); setOpen((o) => !o); }
     };
@@ -63,17 +61,6 @@ export default function CommandPalette() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="inline-flex h-10 items-center gap-2 rounded-full border border-current/15 px-3 text-sm font-medium opacity-90 transition hover:opacity-100 hover:border-current/40"
-        aria-label="Search the site"
-      >
-        <Search className="size-4" />
-        <span className="hidden xl:inline">Search</span>
-        <kbd className="hidden rounded-md border border-current/20 px-1.5 py-0.5 font-sans text-[0.7rem] leading-none sm:inline">{isMac ? '⌘' : 'Ctrl'} K</kbd>
-      </button>
-
       <Command.Dialog
         open={open}
         onOpenChange={setOpen}

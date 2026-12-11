@@ -1,5 +1,5 @@
 ---
-import CommandPalette from '../islands/CommandPalette';
+import { Search } from 'lucide-react';
 import { WhatsAppIcon } from '../WhatsAppIcon';
 import { buttonVariants } from '../ui/button';
 import { waLink } from '@/lib/utils';
@@ -25,10 +25,31 @@ const links = [
       ))}
     </nav>
     <div class="ml-auto flex items-center gap-2">
-      <CommandPalette client:idle />
+      <button type="button" data-palette-trigger class="inline-flex h-10 items-center gap-2 rounded-full border border-current/15 px-3 text-sm font-medium opacity-90 transition hover:border-current/40 hover:opacity-100" aria-label="Search the site">
+        <Search className="size-4" />
+        <span class="hidden xl:inline">Search</span>
+        <kbd class="hidden rounded-md border border-current/20 px-1.5 py-0.5 font-sans text-[0.7rem] leading-none sm:inline" data-kbd>⌘ K</kbd>
+      </button>
       <a href={waLink('Hi ChefPro Guyana! I’d like to know more about your homes.')} target="_blank" rel="noopener" class={buttonVariants({ variant: 'whatsapp', size: 'sm', class: 'hidden sm:inline-flex' })}>
         <WhatsAppIcon className="size-4" /> WhatsApp
       </a>
     </div>
   </div>
 </header>
+<script>
+  let loaded = false;
+  async function open() {
+    if (!loaded) {
+      loaded = true;
+      const { mountPalette } = await import('../islands/palette-mount');
+      mountPalette();
+    } else {
+      window.dispatchEvent(new Event('chefpro:palette'));
+    }
+  }
+  if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelectorAll('[data-kbd]').forEach((k) => (k.textContent = 'Ctrl K'));
+  document.querySelectorAll('[data-palette-trigger]').forEach((b) => b.addEventListener('click', open));
+  window.addEventListener('keydown', (e) => {
+    if (!loaded && e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); open(); }
+  });
+</script>

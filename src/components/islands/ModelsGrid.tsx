@@ -91,7 +91,6 @@ function ModelCard({ model, featured, onOpen, index }: { model: ModelWithImages;
         featured ? 'min-h-[30rem] md:col-span-2 lg:row-span-2 lg:min-h-[40rem]' : 'min-h-[22rem] lg:min-h-0',
       )}
       aria-haspopup="dialog"
-      aria-label={`${model.name}: view details`}
       style={{ animationDelay: `${index * 60}ms` }}
     >
       <img

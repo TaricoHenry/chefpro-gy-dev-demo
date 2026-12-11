@@ -20,11 +20,11 @@ const embed = `https://www.google.com/maps?q=${q}&z=15&output=embed`;
         </h2>
         <p class="mt-5 max-w-md text-pretty text-sand-100/75" data-reveal style="--d:160ms">{site.showroom.billing}. Open the doors, feel the panels and talk through your plans with the team.</p>
 
-        <dl class="mt-8 space-y-4" data-reveal style="--d:220ms">
-          <div class="flex gap-4"><MapPin className="mt-0.5 size-5 shrink-0 text-gold-300" /><div><dt class="text-sm text-sand-200/60">Address</dt><dd class="font-medium">{site.showroom.address}</dd></div></div>
-          <div class="flex gap-4"><Phone className="mt-0.5 size-5 shrink-0 text-gold-300" /><div><dt class="text-sm text-sand-200/60">Call or WhatsApp</dt><dd class="font-medium"><a href={site.phoneHref} class="underline-offset-4 hover:underline">{site.phoneDisplay}</a> <span class="text-sand-200/60">({site.phoneMnemonic})</span></dd></div></div>
-          <div class="flex gap-4"><Clock className="mt-0.5 size-5 shrink-0 text-gold-300" /><div><dt class="text-sm text-sand-200/60">Opening hours</dt><dd class="font-medium">To be confirmed <span class="ml-1 rounded-full border border-gold-300/40 px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider text-gold-300">Placeholder</span></dd></div></div>
-        </dl>
+        <ul class="mt-8 space-y-4" data-reveal style="--d:220ms">
+          <li class="flex gap-4"><MapPin className="mt-0.5 size-5 shrink-0 text-gold-300" /><div><p class="text-sm text-sand-200/60">Address</p><p class="font-medium">{site.showroom.address}</p></div></li>
+          <li class="flex gap-4"><Phone className="mt-0.5 size-5 shrink-0 text-gold-300" /><div><p class="text-sm text-sand-200/60">Call or WhatsApp</p><p class="font-medium"><a href={site.phoneHref} class="underline-offset-4 hover:underline">{site.phoneDisplay}</a> <span class="text-sand-200/60">({site.phoneMnemonic})</span></p></div></li>
+          <li class="flex gap-4"><Clock className="mt-0.5 size-5 shrink-0 text-gold-300" /><div><p class="text-sm text-sand-200/60">Opening hours</p><p class="font-medium">To be confirmed <span class="ml-1 rounded-full border border-gold-300/40 px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-wider text-gold-300">Placeholder</span></p></div></li>
+        </ul>
 
         <div class="mt-8 flex flex-col gap-3 sm:flex-row" data-reveal style="--d:280ms">
           <a href={directions} target="_blank" rel="noopener" class={buttonVariants({ variant: 'gold', size: 'lg' })}><Navigation /> Get directions</a>

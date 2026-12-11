@@ -14,7 +14,6 @@ import FAQ from '../components/sections/FAQ.astro';
 import Social from '../components/sections/Social.astro';
 import Enquire from '../components/sections/Enquire.astro';
 import Footer from '../components/sections/Footer.astro';
-import Toasts from '../components/islands/Toasts';
 ---
 <Base>
   <a href="#models" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-sand-50 focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
@@ -34,5 +33,4 @@ import Toasts from '../components/islands/Toasts';
     <Enquire />
   </main>
   <Footer />
-  <Toasts client:idle />
 </Base>
